@@ -41,7 +41,7 @@ opts = Trollop::options do
 end
 ```
 
-Compared to short_opt2, this specifies the `opt`'s in reverse order.  Notice how all of the short-options for corn, cheese and chickens use different letters.  (However it still doesn't allow help to be displayed with `-h`.
+Compared to short_opt2, this specifies the `opt`'s in reverse order.  Notice how all of the short-options for corn and chickens use different letters.  However it still doesn't allow help to be displayed with `-h`.
 
 ```
 $ ./short_opt2.rb --help
