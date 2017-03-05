@@ -54,5 +54,39 @@ Error: argument --drinkers must be value greater than zero.
 ```
 
 ## Dependencies and conflicts
-A limited amount of dependency and conflict resolution can be as arguments to `opt`.
-**TODO**
+A limited amount of dependency and conflict resolution can be used in Trollop::options
+
+```ruby
+opts = Trollop::options do
+  version "cool-script v0.2 (code-name: key-lime-pie)"
+  banner "This script is pretty cool."
+  opt :juice, "use juice"
+  opt :fruit, "fruit used to make the juice", :type => :string
+  opt :milk, "use milk"
+  opt :beer, "use beer"
+  conflicts :milk, :juice, :beer
+  depends :fruit, :juice
+end
+```
+
+`conflicts` requires `:milk`, `:juice` and `:beer` to be mutually exclusive options.
+`depends` requires `:juice` and `:fruit` to be given if either of them are given.
+```
+$ ./medium_example_2.rb --juice --milk 
+Error: --milk conflicts with --juice.
+
+$ ./medium_example_2.rb --juice --milk --beer
+Error: --milk conflicts with --juice.
+
+$ ./medium_example_2.rb --juice --beer
+Error: --juice conflicts with --beer.
+
+$ ./medium_example_2.rb --fruit
+Error: --fruit requires --juice.
+
+$ ./medium_example_2.rb --juice 
+Error: --juice requires --fruit.
+```
+
+
+
