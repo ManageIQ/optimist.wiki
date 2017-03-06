@@ -35,7 +35,7 @@ cool-script v0.1 (code-name: bananas foster)
 ```
 
 ## Trollop type-checking
-
+Types are given for some options. Other types are implied from the given default.  Also see [[Option Types]].
 
 ## Required command-line options
 Setting `:required => true` on the `opt` will require a user to set that that option on the command-line.  This applies to any set of command-line options except when help or version are requested
