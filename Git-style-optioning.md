@@ -3,7 +3,10 @@ e.g: `git --global-option _command_ --command-option1 --command-option2`
 
 To do this with Trollop, we can use the `stop_on` or `stop_on_unknown` feature to get the global-option and command in one pass.  A second pass of Trollop is used to get the command-options.
 
-Example:
+## Commentary: 
+I cannot find much of a difference between `stop_on` and `stop_on_unknown`, as they both seem to stop on unknown words.
+
+## Example script:
 ```ruby
 require 'trollop'
 
