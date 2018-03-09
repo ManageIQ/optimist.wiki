@@ -1,5 +1,5 @@
 For larger tool-sets it may be preferable to use commands in a manner similar to `git`:
-e.g: `git --global-option _command_ --command-option1 --command-option2`
+e.g: `git --global-option command --command-option1 --command-option2`
 
 To do this with Trollop, we can use the `stop_on` or `stop_on_unknown` feature to get the global-option and command in one pass.  A second pass of Trollop is used to get the command-specific options.
 
