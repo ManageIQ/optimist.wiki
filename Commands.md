@@ -1,7 +1,7 @@
-For larger tool-sets it may be preferable to use command-line optioning like `git`:
+For larger tool-sets it may be preferable to use commands in a manner similar to `git`:
 e.g: `git --global-option _command_ --command-option1 --command-option2`
 
-To do this with Trollop, we can use the `stop_on` or `stop_on_unknown` feature to get the global-option and command in one pass.  A second pass of Trollop is used to get the command-options.
+To do this with Trollop, we can use the `stop_on` or `stop_on_unknown` feature to get the global-option and command in one pass.  A second pass of Trollop is used to get the command-specific options.
 
 ## Commentary: 
 I cannot find much of a difference between `stop_on` and `stop_on_unknown`, as they both seem to stop on unknown words.
@@ -12,7 +12,7 @@ require 'trollop'
 
 class GitStyle
   COMMAND_MAP = {
-    'clone' => "Clone a repository into a new directory",
+    'clone' => 'Clone a repository into a new directory',
     'init' => 'Create an empty Git repository or reinitialize an existing one',
   }
   def initialize
@@ -25,10 +25,10 @@ class GitStyle
       opt :version, "Print version and exit"  ## add this here or it goes to bottom of help
       opt :help, "Show help message"          ## add this here or it goes to bottom of help
       opt :no_pager, "Disable paging"
-      stop_on %w(clone init)
+      stop_on COMMAND_MAP.keys
       #stop_on_unknown
       banner "\nCommands:"
-      COMMAND_MAP.each { |cmd,desc| banner format("  %-10s %s",cmd,desc) }
+      COMMAND_MAP.each { |cmd, desc| banner format("  %-10s %s", cmd, desc) }
     end
     return if ARGV.empty?
     @command = ARGV.shift
@@ -36,7 +36,7 @@ class GitStyle
   end
   
   def opt_clone
-    cmd = @command  # cheap trick to handle scope.
+    cmd = @command
     @subopts = Trollop::options do
       banner "options for #{cmd}"
       opt :depth, "depth", :type => :integer
@@ -54,7 +54,6 @@ class GitStyle
   end
 
   attr_reader :mainopts, :command, :subopts
-  
 end
 
 optdb = GitStyle.new()
