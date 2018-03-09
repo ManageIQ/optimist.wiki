@@ -20,7 +20,7 @@ class GitStyle
     @mainopts = Trollop::options do
       version 'gitstyle.rb v0.0.1'
       banner "Usage:"
-      banner "  git [options] [<command> [suboptions]]\n \n"
+      banner "  gitstyle.rb [options] [<command> [suboptions]]\n \n"
       banner "Options:"
       opt :version, "Print version and exit"  ## add this here or it goes to bottom of help
       opt :help, "Show help message"          ## add this here or it goes to bottom of help
