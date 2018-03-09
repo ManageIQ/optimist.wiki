@@ -18,7 +18,7 @@ class GitStyle
   def initialize
     @subopts, @command = nil, nil
     @mainopts = Trollop::options do
-      version 'git-like-tool v0.0.1'
+      version 'gitstyle.rb v0.0.1'
       banner "Usage:"
       banner "  git [options] [<command> [suboptions]]\n \n"
       banner "Options:"
