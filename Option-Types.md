@@ -6,7 +6,7 @@ Many built-in option types are available.  These types can either be specified b
 * `:io`, `IO` : an option that returns an opened IO object (typically a file or a URL)
 * `:date`, `Date` : an option that returns a Date object
 
-Furthermore, Trollop accepts pluralized symbol versions of the above arguments, e.g:
+Furthermore, Optimist accepts pluralized symbol versions of the above arguments, e.g:
 `:ints`, `:integers`, `:floats`, `:doubles`, `:strings`, `:ios`, `:dates`
 
 These plural versions will return an Array of that object type.
@@ -16,7 +16,7 @@ These plural versions will return an Array of that object type.
 Type checking and type conversion is performed on the option as it is given.  Invalid input will cause an error.
 
 ```ruby
-opts = Trollop::options do
+opts = Optimist::options do
   opt :xx, "x opt", :type => :string 
   opt :yy, "y opt", :type => :float
   opt :zz, "z opt", :type => :integer
@@ -33,7 +33,7 @@ Error: option '-z' needs an integer.
 ## Same option, different type conversion
 
 ```ruby
-opts = Trollop::options do
+opts = Optimist::options do
   opt :xx, "x opt", :type => :string 
   opt :yy, "y opt", :type => :float
   opt :zz, "z opt", :type => :integer
