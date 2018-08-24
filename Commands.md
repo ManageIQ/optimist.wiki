@@ -1,14 +1,14 @@
 For larger tool-sets it may be preferable to use commands in a manner similar to `git`:
 e.g: `git --global-option command --command-option1 --command-option2`
 
-To do this with Trollop, we can use the `stop_on` or `stop_on_unknown` feature to get the global-option and command in one pass.  A second pass of Trollop is used to get the command-specific options.
+To do this with Optimist, we can use the `stop_on` or `stop_on_unknown` feature to get the global-option and command in one pass.  A second pass of Optimist is used to get the command-specific options.
 
 ## Commentary: 
 I cannot find much of a difference between `stop_on` and `stop_on_unknown`, as they both seem to stop on unknown words.
 
 ## Example script:
 ```ruby
-require 'trollop'
+require 'optimist'
 
 class GitStyle
   COMMAND_MAP = {
@@ -17,7 +17,7 @@ class GitStyle
   }
   def initialize
     @subopts, @command = nil, nil
-    @mainopts = Trollop::options do
+    @mainopts = Optimist::options do
       version 'gitstyle.rb v0.0.1'
       banner "Usage:"
       banner "  gitstyle.rb [options] [<command> [suboptions]]\n \n"
@@ -37,7 +37,7 @@ class GitStyle
   
   def opt_clone
     cmd = @command
-    @subopts = Trollop::options do
+    @subopts = Optimist::options do
       banner "options for #{cmd}"
       opt :depth, "depth", :type => :integer
       opt :bare, "bare mode"
@@ -47,7 +47,7 @@ class GitStyle
 
   def opt_init
     cmd = @command
-    @subopts = Trollop::options do
+    @subopts = Optimist::options do
       banner "options for #{cmd}"
       opt :quiet, "be quiet"
     end
