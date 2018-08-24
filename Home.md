@@ -1,8 +1,8 @@
-Welcome to the Trollop Documentation and Examples wiki!
+Welcome to the Optimist Documentation and Examples wiki!
 
-[[Basic Example]] - The basic example from the original Trollop documentation with some additional commentary.
+[[Basic Example]] - The basic example from the original Optimist documentation with some additional commentary.
 
-[[Medium Example]] - A more comprehensive example and a few variations on it.  Also a discussion of dependencies/conflicts and Trollop::die.
+[[Medium Example]] - A more comprehensive example and a few variations on it.  Also a discussion of dependencies/conflicts and Optimist::die.
 
 [[Commands]] - An example using commands, in a manner similar to `git`, that each have separate options and help.
 
@@ -10,5 +10,5 @@ Welcome to the Trollop Documentation and Examples wiki!
 
 [[Option Types]] - Discusses how to assign types to options.
 
-[[Controlling Short Options]] - Trollop auto-generates short-options.  What you need to know about this behavior and how to wrangle it.
+[[Controlling Short Options]] - Optimist auto-generates short-options.  What you need to know about this behavior and how to wrangle it.
 
