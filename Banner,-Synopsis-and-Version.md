@@ -3,7 +3,7 @@ Synopsis can be used to override the default header of the message.
 It will also print the version if `version` is specified.
 
 ```ruby
-opts = Trollop::options do
+opts = Optimist::options do
   synopsis "Overall synopsis of this program"
   version "cool-script v0.3 (code-name: apple-cake)"
   opt :juice, "use juice"
@@ -29,7 +29,7 @@ Options:
 ## Banner overrides synopsis
 
 ```ruby
-opts = Trollop::options do
+opts = Optimist::options do
   synopsis "Overall synopsis of this program"
   version "cool-script v0.3.1 (code-name: apple-cake)"
   banner "My Banner"
@@ -59,7 +59,7 @@ You can re-introduce the version-string into your custom banners using `self.ver
 Multiple banners are inserted in the order they are given, before/between/after the options they are adjacent to.
 
 ```ruby
-opts = Trollop::options do
+opts = Optimist::options do
   version "cool-script v0.3.2 (code-name: apple-cake)"
   banner self.version  ## print out the version in the banner
   banner "drinks"
