@@ -2,7 +2,7 @@
 # Auto-generated short options are order dependent.
 Example: short_opt1.rb:
 ```ruby
-opts = Trollop::options do
+opts = Optimist::options do
   opt :corn, "We have corn"
   opt :cheese, "Name of the cheese", :type => :string 
   opt :chickens, "Number of chickens", :default => 4 
@@ -33,7 +33,7 @@ In this case, option `:corn` was binded to short-option `-c`.  Once `-c` was tak
 
 Example: short_opt2.rb:
 ```ruby 
-opts = Trollop::options do
+opts = Optimist::options do
   opt :chickens, "Number of chickens", :default => 4 
   opt :cheese, "Name of the cheese", :type => :string 
   opt :corn, "We have corn"
@@ -55,7 +55,7 @@ Options:
 
 Example: short_opt3.rb:
 ```ruby
-opts = Trollop::options do
+opts = Optimist::options do
   opt :chickens, "Number of chickens", :default => 4 
   opt :cheese, "Name of the cheese", :type => :string 
   opt :corn, "We have corn"
@@ -75,7 +75,7 @@ Options:
 # Suppressing short options
 Example short_opt4.rb:
 ```ruby
-opts = Trollop::options do
+opts = Optimist::options do
   opt :chickens, "Number of chickens", :short => :none, :default => 4
   opt :cheese, "Name of the cheese", :short => :none, :type => :string 
   opt :corn, "We have corn", :short => :none
@@ -96,7 +96,7 @@ Like most other option parsers, a short-option is specified with a single-dash a
 
 Example short_opt5.rb:
 ```ruby
-opts = Trollop::options do
+opts = Optimist::options do
   opt :corn, "We have corn"
   opt :orange, "The grain is orange"
   opt :rice, "We have rice"
@@ -121,7 +121,7 @@ It is possible to provide both upper and lowercase letters and other symbols as 
 
 Example short_opt6.rb:
 ```ruby
-opts = Trollop::options do
+opts = Optimist::options do
   opt :dollars, "Amount of money we have", :default => 4, :short => '$'
   opt :questions, "Give a question", :type => String, :short => '?'
 end
