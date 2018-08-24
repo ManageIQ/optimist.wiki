@@ -1,7 +1,7 @@
 
 # A more complex example
 ```ruby
-opts = Trollop::options do
+opts = Optimist::options do
   version "cool-script v0.1 (code-name: bananas foster)"
   banner "This script is pretty cool."
   opt :juice, "use juice"
@@ -11,8 +11,8 @@ opts = Trollop::options do
   opt :config, "config file path", :type => String, :required => true
   opt :drinkers, "number of people drinking the liquid", :default => 6
 end
-Trollop::die :drinkers, "must be value a greater than zero" if opts[:drinkers] < 1
-Trollop::die :config, "must point to an existing file" unless File.exist?(opts[:config]) if opts[:config]
+Optimist::die :drinkers, "must be value a greater than zero" if opts[:drinkers] < 1
+Optimist::die :config, "must point to an existing file" unless File.exist?(opts[:config]) if opts[:config]
 ```
 
 ## Custom Banner and Version
@@ -34,7 +34,7 @@ $ ./medium_example.rb -v
 cool-script v0.1 (code-name: bananas foster)
 ```
 
-## Trollop type-checking
+## Optimist type-checking
 Types are given for some options. Other types are implied from the given default.  Also see [[Option Types]].
 
 ## Required command-line options
@@ -44,8 +44,8 @@ Setting `:required => true` on the `opt` will require a user to set that that op
 Error: option --config must be specified.
 ```
 
-## Trollop Errors
-`Trollop::die` can be used to form fatal error messages when conditions are not met.
+## Optimist Errors
+`Optimist::die` can be used to form fatal error messages when conditions are not met.
 ```
 $ ./medium_example.rb -d 1 -c foo.txt
 Error: argument --config must point to an existing file.
@@ -54,10 +54,10 @@ Error: argument --drinkers must be value greater than zero.
 ```
 
 ## Dependencies and conflicts
-A limited amount of dependency and conflict resolution can be used in Trollop::options
+A limited amount of dependency and conflict resolution can be used in Optimist::options
 
 ```ruby
-opts = Trollop::options do
+opts = Optimist::options do
   version "cool-script v0.2 (code-name: key-lime-pie)"
   banner "This script is pretty cool."
   opt :juice, "use juice"
