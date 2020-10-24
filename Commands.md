@@ -32,6 +32,7 @@ class GitStyle
     end
     return if ARGV.empty?
     @command = ARGV.shift
+    Optimist.die "unknown subcommand #{@command.inspect}" unless COMMAND_MAP.key? @command
     self.send("opt_#{@command}")  ## dispatch to command handling method
   end
   
